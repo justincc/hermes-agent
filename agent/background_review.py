@@ -503,6 +503,19 @@ _LESSON_LAYER_BLOCK = (
     "'UPDATE: actually...' underneath it.\n\n"
 )
 
+# Shared by the skill and combined prompts, after their preference-embedding rule. Without it, thanks
+# for behaviour USER.md already instructed ("thanks for the pushback") was filed as a new lesson in
+# whichever topic skill the session had loaded, duplicating a cross-cutting preference into a skill.
+_CONFIRMED_PREFERENCE_BLOCK = (
+    "Before saving any preference or correction, check USER.md, SOUL.md and the loaded skills. If "
+    "the behaviour the user praised, thanked you for or asked for more of is already instructed "
+    "there, the agent was following it: save nothing. Put a preference in a skill only if it would "
+    "mean nothing outside that class of task; the skill loaded this session does not own a "
+    "preference just because it was loaded. A preference that applies whatever the task (tone, "
+    "pushback, verbosity, honesty) belongs in USER.md if it is not there already, never in a "
+    "skill.\n\n"
+)
+
 # Shared tail of the skill and combined prompts: what NOT to persist as a skill.
 _DO_NOT_CAPTURE_BLOCK = (
     " (these become persistent self-imposed constraints that bite you later when the environment "
@@ -593,7 +606,7 @@ _SKILL_REVIEW_PROMPT = (
     "preference, the update belongs in the SKILL.md body, not just in memory. Memory captures 'who "
     "the user is and what the current situation and state of your operations are'; skills capture "
     "'how to do this class of task for this user'. When they complain about how you handled a "
-    "task, the skill that governs that task needs to carry the lesson.\n\n"
+    "task, the skill that governs that task needs to carry the lesson.\n\n" + _CONFIRMED_PREFERENCE_BLOCK +
     "If you notice two existing skills that overlap, note it in your reply — the background "
     "curator handles consolidation at scale. Never delete a skill here.\n\n"
     "Do NOT capture" + _DO_NOT_CAPTURE_BLOCK +
@@ -646,7 +659,7 @@ _COMBINED_REVIEW_PROMPT = (
     "class of task for this user'. A user-preference lesson lives in exactly ONE place: the skill "
     "that governs the task when one exists, USER.md only for cross-cutting preferences no skill "
     "owns — never both. Duplicating it is how a memory file ends up restating SKILL.md until both "
-    "hit their size limits.\n\n"
+    "hit their size limits.\n\n" + _CONFIRMED_PREFERENCE_BLOCK +
     "If you notice overlapping existing skills, mention it — the background curator handles "
     "consolidation. Never delete a skill here.\n\n"
     "Do NOT capture as skills" + _DO_NOT_CAPTURE_BLOCK +
